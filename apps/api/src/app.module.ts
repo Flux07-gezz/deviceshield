@@ -1,9 +1,8 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ConfigModule } from '@nestjs/config';   // reads .env, makes config injectable
-import * as Joi from 'joi';                       // validates the variables at startup
-import { ConfigService } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';   // reads .env, makes config injectable
+import * as Joi from 'joi';                                     // validates the variables at startup
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 
@@ -11,13 +10,15 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
     ConfigModule.forRoot({
       isGlobal: true,
       validationSchema: Joi.object({
         DATABASE_HOST: Joi.string().required(),
-        DATABASE_PORT: Joi.number().required(),
-        // DATABASE_USER, DATABASE_PASSWORD, DATABASE_NAME, JWT_SECRET: you write these
+        DATABASE_PORT: Joi.number().default(5432),
+        DATABASE_USER: Joi.string().required(),
+        DATABASE_PASSWORD: Joi.string().required(),
+        DATABASE_NAME: Joi.string().required(),
+        JWT_SECRET: Joi.string().min(32).required(),
       }),
     }),
     TypeOrmModule.forRootAsync({
