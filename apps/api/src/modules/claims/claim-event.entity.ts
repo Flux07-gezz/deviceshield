@@ -6,6 +6,7 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  type Relation,
 } from 'typeorm';
 import { Claim, type ClaimStatus } from './claim.entity';
 
@@ -44,5 +45,5 @@ export class ClaimEvent {
 
   @ManyToOne(() => Claim, (claim) => claim.events)
   @JoinColumn({ name: 'claim_id' })
-  claim: Claim;
+  claim: Relation<Claim>;
 }

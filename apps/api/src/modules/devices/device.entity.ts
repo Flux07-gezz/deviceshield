@@ -5,6 +5,7 @@ import {
   Index,
   OneToMany,
   PrimaryGeneratedColumn,
+  type Relation,
   Unique,
 } from 'typeorm';
 import { Enrolment } from './enrolment.entity';
@@ -36,5 +37,5 @@ export class Device {
   createdAt: Date;
 
   @OneToMany(() => Enrolment, (enrolment) => enrolment.device)
-  enrolments: Enrolment[];
+  enrolments: Relation<Enrolment>[];
 }

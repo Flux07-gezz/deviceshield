@@ -5,6 +5,7 @@ import {
   Index,
   OneToMany,
   PrimaryGeneratedColumn,
+  type Relation,
   Unique,
   UpdateDateColumn,
 } from 'typeorm';
@@ -76,5 +77,5 @@ export class Claim {
   updatedAt: Date;
 
   @OneToMany(() => ClaimEvent, (event) => event.claim)
-  events: ClaimEvent[];
+  events: Relation<ClaimEvent>[];
 }
