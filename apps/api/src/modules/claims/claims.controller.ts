@@ -11,6 +11,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiHeader, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
@@ -19,12 +20,19 @@ import { Claim } from './claim.entity';
 import { ClaimsService } from './claims.service';
 import { CreateClaimDto } from './dto/create-claim.dto';
 
+@ApiTags('claims')
+@ApiBearerAuth()
 @Controller('claims')
 @UseGuards(JwtAuthGuard)
 export class ClaimsController {
   constructor(private readonly claimsService: ClaimsService) {}
 
   @Post()
+  @ApiHeader({
+    name: 'Idempotency-Key',
+    description: 'Unique key per claim submission for safe retries',
+    required: true,
+  })
   async create(
     @CurrentUser() user: AuthenticatedUser,
     @Headers('idempotency-key') rawKey: string | undefined,

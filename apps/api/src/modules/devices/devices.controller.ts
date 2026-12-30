@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import type { AuthenticatedUser } from '../auth/auth.types';
@@ -9,6 +10,8 @@ import {
 } from './devices.service';
 import { CreateDeviceDto } from './dto/create-device.dto';
 
+@ApiTags('devices')
+@ApiBearerAuth()
 @Controller('devices')
 @UseGuards(JwtAuthGuard)
 export class DevicesController {
